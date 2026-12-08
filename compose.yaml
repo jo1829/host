@@ -1,0 +1,13 @@
+services:
+  cs2-modepanel:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      PTERO_URL: "https://panel.deine-domain.de"   # Pterodactyl-Panel-URL
+      PTERO_KEY: "ptlc_XXXXXXXX"                   # Client-API-Key (Konto → API Credentials)
+      PANEL_USER: "admin"
+      PANEL_PASSWORD: "bitte-aendern"
+    volumes:
+      - ./modes.json:/app/modes.json:ro   # Modi/Maps/Einstellungen ohne Rebuild anpassen
