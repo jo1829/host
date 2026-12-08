@@ -1,0 +1,87 @@
+{
+  "defaultServer": "HIER_PTERO_SERVER_ID",
+  "connect": "DEINE.DOMAIN:27015",
+  "stopOtherServers": true,
+  "bootDelaySeconds": 20,
+  "mapLoadSeconds": 15,
+  "modes": [
+    {
+      "id": "retake",
+      "name": "Retakes",
+      "desc": "Bombe liegt, Seite verteidigt oder holt zurück",
+      "icon": "retake",
+      "gameType": 0,
+      "gameMode": 1,
+      "preCommands": ["css_plugins unload MatchZy", "css_plugins load RetakesPlugin"],
+      "commands": [],
+      "settings": [
+        { "key": "map", "label": "Map", "type": "select", "default": "de_mirage", "options": [
+          { "value": "de_mirage", "label": "Mirage" }, { "value": "de_inferno", "label": "Inferno" },
+          { "value": "de_dust2", "label": "Dust II" }, { "value": "de_nuke", "label": "Nuke" },
+          { "value": "de_ancient", "label": "Ancient" }, { "value": "de_anubis", "label": "Anubis" },
+          { "value": "de_overpass", "label": "Overpass" }, { "value": "de_train", "label": "Train" } ] },
+        { "key": "freezetime", "label": "Freezetime (Sek.)", "type": "number", "default": 3, "min": 0, "max": 15, "cmd": "mp_freezetime {v}" },
+        { "key": "bots", "label": "Bots", "type": "number", "default": 0, "min": 0, "max": 9, "cmd": "bot_quota {v}" }
+      ]
+    },
+    {
+      "id": "dm",
+      "name": "Deathmatch",
+      "desc": "Sofort-Respawn, Aim aufwärmen",
+      "icon": "dm",
+      "gameType": 1,
+      "gameMode": 2,
+      "preCommands": ["css_plugins unload MatchZy", "css_plugins unload RetakesPlugin"],
+      "commands": [],
+      "settings": [
+        { "key": "map", "label": "Map", "type": "select", "default": "de_dust2", "options": [
+          { "value": "de_mirage", "label": "Mirage" }, { "value": "de_inferno", "label": "Inferno" },
+          { "value": "de_dust2", "label": "Dust II" }, { "value": "de_nuke", "label": "Nuke" },
+          { "value": "de_ancient", "label": "Ancient" }, { "value": "de_anubis", "label": "Anubis" } ] },
+        { "key": "time", "label": "Zeitlimit (Min.)", "type": "number", "default": 10, "min": 1, "max": 60, "cmd": "mp_timelimit {v}" },
+        { "key": "hs", "label": "Nur Headshots", "type": "toggle", "default": false, "cmd": "mp_damage_headshot_only {v}" },
+        { "key": "ffa", "label": "Free for all", "type": "toggle", "default": true, "cmd": "mp_teammates_are_enemies {v}" },
+        { "key": "bots", "label": "Bots", "type": "number", "default": 0, "min": 0, "max": 20, "cmd": "bot_quota {v}" }
+      ]
+    },
+    {
+      "id": "aim",
+      "name": "Aim",
+      "desc": "Aim-Maps mit Bots",
+      "icon": "aim",
+      "gameType": 0,
+      "gameMode": 0,
+      "preCommands": ["css_plugins unload MatchZy", "css_plugins unload RetakesPlugin"],
+      "commands": ["mp_warmup_end"],
+      "settings": [
+        { "key": "map", "label": "Map", "type": "select", "default": "ws:3070244462", "options": [
+          { "value": "ws:3070244462", "label": "aim_botz (Workshop)" } ] },
+        { "key": "ammo", "label": "Unendlich Munition", "type": "toggle", "default": true, "cmd": "sv_infinite_ammo {v}", "on": "1", "off": "0" },
+        { "key": "buy", "label": "Überall kaufen", "type": "toggle", "default": true, "cmd": "mp_buy_anywhere {v}" },
+        { "key": "bots", "label": "Bots", "type": "number", "default": 10, "min": 0, "max": 30, "cmd": "bot_quota {v}" }
+      ]
+    },
+    {
+      "id": "5v5",
+      "name": "5v5 (MatchZy)",
+      "desc": "Scrims mit Ready-System",
+      "icon": "team",
+      "gameType": 0,
+      "gameMode": 1,
+      "preCommands": ["css_plugins unload RetakesPlugin", "css_plugins load MatchZy"],
+      "commands": [],
+      "settings": [
+        { "key": "map", "label": "Map", "type": "select", "default": "de_mirage", "options": [
+          { "value": "de_mirage", "label": "Mirage" }, { "value": "de_inferno", "label": "Inferno" },
+          { "value": "de_dust2", "label": "Dust II" }, { "value": "de_nuke", "label": "Nuke" },
+          { "value": "de_ancient", "label": "Ancient" }, { "value": "de_anubis", "label": "Anubis" },
+          { "value": "de_overpass", "label": "Overpass" }, { "value": "de_train", "label": "Train" } ] },
+        { "key": "ready", "label": "Ready benötigt", "type": "number", "default": 10, "min": 1, "max": 10, "cmd": "matchzy_minimum_ready_required {v}" },
+        { "key": "knife", "label": "Messerrunde", "type": "toggle", "default": true, "cmd": "matchzy_knife_enabled_default {v}", "on": "true", "off": "false" },
+        { "key": "rounds", "label": "Max. Runden", "type": "select", "default": "24", "cmd": "mp_maxrounds {v}", "options": [
+          { "value": "24", "label": "MR12 (24)" }, { "value": "30", "label": "MR15 (30)" }, { "value": "16", "label": "MR8 (16)" } ] },
+        { "key": "ot", "label": "Overtime", "type": "toggle", "default": true, "cmd": "mp_overtime_enable {v}" }
+      ]
+    }
+  ]
+}
